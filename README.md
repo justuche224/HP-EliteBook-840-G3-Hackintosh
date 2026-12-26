@@ -1,13 +1,14 @@
 # HP EliteBook 840 G3 Hackintosh: macOS Tahoe 26
 
-OpenCore EFI for the HP EliteBook 840 G3 running **macOS Tahoe 26.7.5**, with **built-in sound and Bluetooth working**.
+OpenCore EFI for the HP EliteBook 840 G3 running **macOS Tahoe 26.7.5**, with **built-in sound, Bluetooth and battery status working**.
 
-Tahoe breaks both on this laptop. Here is the short version of what fixes them:
+Tahoe breaks all three on this laptop. Here is the short version of what fixes them:
 
 | Problem on Tahoe | Fix |
 |---|---|
 | No sound at all (Apple removed AppleHDA) | [IOAudioHDA](https://github.com/chris1111/IOAudioHDA) 2.0.0, with AppleALC **disabled** |
 | Bluetooth will not turn on | BlueToolFixup **2.7.2** plus two NVRAM keys |
+| Battery not detected | ECEnabler **1.0.6** |
 | Boot loop after upgrading from Sequoia | Newer Lilu, WhateverGreen and VirtualSMC |
 
 No root patches and no changes to macOS system files. SIP stays enabled.
@@ -51,7 +52,7 @@ Other 840 G3 units may have a different CPU, wireless card or SSD. Check yours f
 | Graphics acceleration | ✅ Works | Metal 3, 1920x1080 |
 | Wi-Fi | ✅ Works | Needs the [HeliPort](https://github.com/OpenIntelWireless/HeliPort) app. The macOS Wi-Fi menu will not work |
 | Booting with FileVault on | ⚠️ Works so far | Tested only while the disk was still encrypting. See [FileVault](#filevault) |
-| Battery percentage | ❌ Not working | It worked on Sequoia. On Tahoe macOS sees no battery, so there is **no low battery warning** |
+| Battery level | ✅ Works | Needs ECEnabler 1.0.6. With 1.0.5, Tahoe sees no battery and gives **no low battery warning** |
 | Headphone jack | ❔ Not tested | The driver detects it |
 | Sleep, Ethernet, DisplayPort, VGA, card reader | ❔ Not tested | |
 
@@ -117,7 +118,7 @@ During setup, Tahoe also offers to turn on FileVault and shows you a recovery ke
 | VoodooSMBus | 3.0 | Trackpad |
 | VoodooPS2Controller | 2.3.7 | Keyboard |
 | RestrictEvents | 1.1.6 | |
-| ECEnabler | 1.0.5 | Battery readings |
+| **ECEnabler** | **1.0.6** | **Battery on Tahoe** |
 | BrightnessKeys | 1.0.3 | Brightness keys |
 | RTCMemoryFixup | 1.0.7 | |
 

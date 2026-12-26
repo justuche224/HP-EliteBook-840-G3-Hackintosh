@@ -1,4 +1,4 @@
-# Sound and Bluetooth on Tahoe, explained
+# Sound, Bluetooth and battery on Tahoe, explained
 
 What broke on the HP EliteBook 840 G3, why, and how each fix was checked. Tested on macOS 26.7.5 (25G450) with OpenCore 1.0.8 in December 2026.
 
@@ -97,6 +97,37 @@ On Sequoia, adding the keys was enough and 2.6.9 worked. On Tahoe, with the keys
 ### How to check it
 
 `system_profiler SPBluetoothDataType` should now show `State: On`. On this laptop the chipset reads `THIRD_PARTY_DONGLE`, which is fine.
+
+## Battery
+
+### What it looked like
+
+- No battery icon or percentage, although it worked on Sequoia.
+- `pmset -g batt` showed only `Now drawing from 'AC Power'`, with no battery listed.
+- `ioreg -r -c AppleSmartBattery` showed `"BatteryInstalled" = No`.
+- The startup log had 116 `AE_BAD_PARAMETER` errors from the embedded controller, the chip that holds the battery data.
+
+macOS doesn't warn you about a low battery in this state, so the laptop can switch off without notice.
+
+### Why
+
+HP stores battery data in embedded controller fields that are longer than macOS can read by itself. ECEnabler fixes that. Version 1.0.5 only supports macOS up to Sequoia, so on Tahoe it still loads but does nothing.
+
+### The fix
+
+Replace `ECEnabler.kext` with [version 1.0.6](https://github.com/averycblack/ECEnabler/releases/tag/1.0.6), which adds Tahoe support. No config changes are needed. Shut down completely and start up again.
+
+### How to check it
+
+```sh
+pmset -g batt
+```
+
+It should list `InternalBattery-0` with a percentage. On this laptop the startup errors dropped from 116 to 2.
+
+## A pattern worth knowing
+
+The Bluetooth and battery problems had the same cause. Many kexts that depend on Lilu have a built-in limit on the newest macOS they support. Past that limit they **still show up as loaded**, but do nothing. If something stops working after a macOS upgrade, check that kext's release notes for support for your macOS version, even if it looks like it's running.
 
 ## The boot loop after upgrading
 
