@@ -52,7 +52,7 @@ Other 840 G3 units may have a different CPU, wireless card or SSD. Check yours f
 | Graphics acceleration | ✅ Works | Metal 3, 1920x1080 |
 | Wi-Fi | ✅ Works | Needs the [HeliPort](https://github.com/OpenIntelWireless/HeliPort) app. The macOS Wi-Fi menu will not work |
 | Booting with FileVault on | ⚠️ Works so far | Tested only while the disk was still encrypting. See [FileVault](#filevault) |
-| Battery level | ✅ Works | Needs ECEnabler 1.0.6. With 1.0.5, Tahoe sees no battery and gives **no low battery warning** |
+| Battery level, switching between charger and battery | ✅ Works | Needs ECEnabler 1.0.6. With 1.0.5, Tahoe sees no battery and gives **no low battery warning** |
 | Headphone jack | ❔ Not tested | The driver detects it |
 | Sleep, Ethernet, DisplayPort, VGA, card reader | ❔ Not tested | |
 
