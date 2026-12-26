@@ -1,0 +1,10 @@
+.DS_Store
+._*
+.contentFlavour
+.contentVisibility
+
+# Copies of config.plist can contain real serial numbers
+oldConfig.plist
+config-before-*.plist
+config.real.plist
+*.bak

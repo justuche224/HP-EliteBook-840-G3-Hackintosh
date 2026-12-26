@@ -1,0 +1,2 @@
+# Keep every EFI file byte for byte
+EFI/** -text
